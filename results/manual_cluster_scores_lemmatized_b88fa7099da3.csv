@@ -1,0 +1,31 @@
+cluster,cluster_name,checked,correct,agreement_%,cluster_size
+0,Stock market investment promotions,10,10,100.0,233
+1,URL-bearing promotional solicitations (format pattern),10,8,80.0,1398
+2,Discounted computer software offers,10,4,40.0,347
+3,Banking and online account security phishing,10,8,80.0,252
+4,Business-to-business sales and marketing solicitations,10,5,50.0,1373
+5,Computer hardware and electronics offers,10,10,100.0,177
+6,Obfuscated multi-drug pharmacy promotions,10,10,100.0,62
+7,Discounted mainstream computer software offers,10,10,100.0,468
+8,Cialis soft-tab medication promotions,10,10,100.0,142
+9,Lottery and prize notifications,10,10,100.0,324
+10,Sexual health and enhancement product promotions,10,7,70.0,1881
+11,Online prescription drug and pharmacy offers,10,10,100.0,824
+12,Promotional mailing with explicit opt-out (format pattern),10,10,100.0,775
+13,Stock and investment newsletters,10,10,100.0,310
+14,Obfuscated online pharmacy advertisements,10,10,100.0,425
+15,Localized software download offers,10,10,100.0,101
+16,Obfuscated discounted software offers,10,10,100.0,96
+17,Male sexual enhancement product promotions,10,10,100.0,498
+18,Corporate visual identity and logo design services,10,10,100.0,63
+19,"Creative logo, stationery and website design offers",10,10,100.0,160
+20,Online medication offers with promotional opt-out,10,10,100.0,287
+21,Repeated erectile dysfunction medication campaign,10,10,100.0,93
+22,Automated email rejection and delivery notices (format pattern),10,10,100.0,167
+23,"Mortgage, loan and refinancing offers",10,10,100.0,762
+24,Website search engine submission services,10,10,100.0,132
+25,Small-cap and penny stock investment promotions,10,10,100.0,179
+26,Non-English or multilingual email content (language pattern),10,9,90.0,287
+27,Mixed residual cluster - no coherent specific theme,10,0,0.0,4476
+28,Advance-fee and confidential fund transfer solicitations,10,10,100.0,679
+29,"Corporate branding, stationery and logo design",10,10,100.0,149

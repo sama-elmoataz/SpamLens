@@ -1,0 +1,14 @@
+.streamlit/secrets.toml
+client_secret*.json
+credentials*
+token.*
+.env*
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
+*backup*
+oauth_smoke_test.py
+data/processed/cleaned_emails.csv
+data/processed/preprocessed_emails.csv

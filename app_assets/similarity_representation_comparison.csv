@@ -1,0 +1,4 @@
+representation,spam-spam mean,ham-ham mean,spam-ham mean,gap (spam-spam minus spam-ham),spam-spam share >= 0.5 (%)
+clean,0.0223,0.0314,0.0128,0.0095,0.1555
+stemmed,0.0252,0.0351,0.0157,0.0095,0.1523
+lemmatized,0.0249,0.034,0.0151,0.0099,0.1531

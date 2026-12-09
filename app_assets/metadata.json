@@ -1,0 +1,92 @@
+{
+  "original": 33716,
+  "cleaned": 33665,
+  "classes": {
+    "spam": 17120,
+    "ham": 16545
+  },
+  "raw_missing": {
+    "Message ID": 0,
+    "Subject": 289,
+    "Message": 371,
+    "Spam/Ham": 0,
+    "Date": 0
+  },
+  "raw_exact_duplicate_rows": 0,
+  "word_histogram_cutoff": 2012,
+  "train": 26932,
+  "test": 6733,
+  "representations": {
+    "clean": {
+      "rows": 33665,
+      "features": 10000,
+      "nnz": 3066012,
+      "sparsity": 99.08925828011289,
+      "zero_vectors": 37,
+      "svd_variance": [
+        0.005120832257668657,
+        0.01250322958125132
+      ]
+    },
+    "stemmed": {
+      "rows": 33665,
+      "features": 10000,
+      "nnz": 3151686,
+      "sparsity": 99.06380929748998,
+      "zero_vectors": 27,
+      "svd_variance": [
+        0.006257762515770805,
+        0.012297735037092793
+      ]
+    },
+    "lemmatized": {
+      "rows": 33665,
+      "features": 10000,
+      "nnz": 3088240,
+      "sparsity": 99.08265557700877,
+      "zero_vectors": 32,
+      "svd_variance": [
+        0.005731462582246721,
+        0.012470746143246059
+      ]
+    }
+  },
+  "confusion_matrices": {
+    "clean": [
+      [
+        3256,
+        53
+      ],
+      [
+        40,
+        3384
+      ]
+    ],
+    "stemmed": [
+      [
+        3261,
+        48
+      ],
+      [
+        39,
+        3385
+      ]
+    ],
+    "lemmatized": [
+      [
+        3256,
+        53
+      ],
+      [
+        41,
+        3383
+      ]
+    ]
+  },
+  "duplicate_overlap": {
+    "clean_text_final": 1136,
+    "stemmed_text": 1137,
+    "lemmatized_text": 1137,
+    "original": 1003
+  }
+}

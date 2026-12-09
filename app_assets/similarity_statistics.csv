@@ -1,0 +1,10 @@
+representation,pair_type,pairs,mean,median,std,95th_percentile,max
+clean,spam-spam,1999000,0.0223,0.0129,0.0431,0.0708,1.0
+clean,ham-ham,1999000,0.0314,0.0206,0.0449,0.0982,1.0
+clean,spam-ham,4000000,0.0128,0.0075,0.0166,0.0449,0.4814
+stemmed,spam-spam,1999000,0.0252,0.0158,0.0439,0.0776,1.0
+stemmed,ham-ham,1999000,0.0351,0.0244,0.0458,0.1042,1.0
+stemmed,spam-ham,4000000,0.0157,0.0101,0.019,0.0524,0.4748
+lemmatized,spam-spam,1999000,0.0249,0.0154,0.044,0.0773,1.0
+lemmatized,ham-ham,1999000,0.034,0.0234,0.0453,0.1024,1.0
+lemmatized,spam-ham,4000000,0.0151,0.0096,0.0184,0.0507,0.4998

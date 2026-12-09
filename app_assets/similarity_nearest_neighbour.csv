@@ -1,0 +1,7 @@
+representation,class,mean_nearest_neighbour_sim,share_with_a_>=0.8_neighbour_%
+clean,spam,0.5469,29.4
+clean,ham,0.4149,13.4
+stemmed,spam,0.5429,28.8
+stemmed,ham,0.4242,13.6
+lemmatized,spam,0.5469,29.3
+lemmatized,ham,0.4223,13.3

@@ -19,38 +19,64 @@ def ensure_nltk_resources():
         tempfile.mkdtemp(prefix="spamlens_nltk_")
     )
 
+    # Extract the main bundle
     with zipfile.ZipFile(bundle, "r") as archive:
         archive.extractall(data_dir)
 
-    print("NLTK bundle extracted successfully.", flush=True)
+    print("Main NLTK bundle extracted.", flush=True)
 
-    # Secure Linux file and directory permissions
+    # Extract nested corpus archives
+    for name in ["stopwords", "wordnet", "omw-1.4"]:
+
+        corpus_dir = data_dir / "corpora"
+        zip_path = corpus_dir / (name + ".zip")
+
+        if zip_path.is_file():
+
+            with zipfile.ZipFile(zip_path, "r") as archive:
+                archive.extractall(corpus_dir)
+
+            zip_path.unlink()
+
+            print(
+                f"{name}: extracted to directory",
+                flush=True
+            )
+
+    # Secure all extracted resources
     if os.name == "posix":
 
         data_dir.chmod(0o700)
 
         for path in data_dir.rglob("*"):
+
             if path.is_dir():
                 path.chmod(0o700)
+
             elif path.is_file():
                 path.chmod(0o600)
 
         print("Linux permissions secured.", flush=True)
 
-        print(
-            "Corpora permissions:",
-            oct((data_dir / "corpora").stat().st_mode & 0o777),
-            flush=True
-        )
+    # Verify required files
+    required_files = [
+        "corpora/stopwords/english",
+        "corpora/wordnet/index.noun",
+        "corpora/wordnet/data.noun"
+    ]
 
-    english = data_dir / "corpora" / "stopwords" / "english"
+    for relative_path in required_files:
 
-    if not english.is_file():
-        raise RuntimeError("English stopwords file is missing.")
+        path = data_dir / relative_path
+
+        if not path.is_file():
+            raise RuntimeError(
+                f"Missing NLTK file: {relative_path}"
+            )
+
+        print(f"Verified: {relative_path}", flush=True)
 
     nltk.data.path[:] = [str(data_dir)]
-
-    print("NLTK data path:", data_dir, flush=True)
 
     from nltk.corpus import stopwords, wordnet
     from nltk.stem import WordNetLemmatizer

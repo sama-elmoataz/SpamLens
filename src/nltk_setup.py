@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+import os
 import tempfile
 import zipfile
 import nltk
@@ -9,13 +10,10 @@ import nltk
 def ensure_nltk_resources():
 
     root = Path(__file__).resolve().parents[1]
-
     bundle = root / "app_assets" / "nltk_bundle.zip"
 
     if not bundle.is_file():
-        raise RuntimeError(
-            "SpamLens NLTK bundle is missing."
-        )
+        raise RuntimeError("SpamLens NLTK bundle is missing.")
 
     data_dir = Path(
         tempfile.mkdtemp(prefix="spamlens_nltk_")
@@ -24,21 +22,35 @@ def ensure_nltk_resources():
     with zipfile.ZipFile(bundle, "r") as archive:
         archive.extractall(data_dir)
 
-    english = (
-        data_dir / "corpora" / "stopwords" / "english"
-    )
+    print("NLTK bundle extracted successfully.", flush=True)
+
+    # Secure Linux file and directory permissions
+    if os.name == "posix":
+
+        data_dir.chmod(0o700)
+
+        for path in data_dir.rglob("*"):
+            if path.is_dir():
+                path.chmod(0o700)
+            elif path.is_file():
+                path.chmod(0o600)
+
+        print("Linux permissions secured.", flush=True)
+
+        print(
+            "Corpora permissions:",
+            oct((data_dir / "corpora").stat().st_mode & 0o777),
+            flush=True
+        )
+
+    english = data_dir / "corpora" / "stopwords" / "english"
 
     if not english.is_file():
-        raise RuntimeError(
-            "English stopwords missing after extraction."
-        )
+        raise RuntimeError("English stopwords file is missing.")
 
     nltk.data.path[:] = [str(data_dir)]
 
-    print("NLTK bundle extracted successfully.", flush=True)
     print("NLTK data path:", data_dir, flush=True)
-    print("English stopwords file exists:", 
-          english.is_file(), flush=True)
 
     from nltk.corpus import stopwords, wordnet
     from nltk.stem import WordNetLemmatizer

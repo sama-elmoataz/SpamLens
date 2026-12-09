@@ -1,46 +1,59 @@
 from functools import lru_cache
 from pathlib import Path
+import tempfile
+import zipfile
 import nltk
 
 
 @lru_cache(maxsize=1)
 def ensure_nltk_resources():
 
-    data_dir = (
-        Path(__file__).resolve().parents[1]
-        / "nltk_data"
-    )
+    root = Path(__file__).resolve().parents[1]
 
-    if not data_dir.is_dir():
+    bundle = root / "app_assets" / "nltk_bundle.zip"
+
+    if not bundle.is_file():
         raise RuntimeError(
-            "Bundled NLTK data directory is missing."
+            "SpamLens NLTK bundle is missing."
         )
 
-    path = str(data_dir)
+    data_dir = Path(
+        tempfile.mkdtemp(prefix="spamlens_nltk_")
+    )
 
-    if path not in nltk.data.path:
-        nltk.data.path.insert(0, path)
+    with zipfile.ZipFile(bundle, "r") as archive:
+        archive.extractall(data_dir)
 
-    resources = [
-        "corpora/stopwords",
-        "corpora/wordnet",
-        "corpora/omw-1.4",
-        "taggers/averaged_perceptron_tagger_eng"
-    ]
+    english = (
+        data_dir / "corpora" / "stopwords" / "english"
+    )
 
-    for resource in resources:
+    if not english.is_file():
+        raise RuntimeError(
+            "English stopwords missing after extraction."
+        )
 
-        try:
-            nltk.data.find(resource)
+    nltk.data.path[:] = [str(data_dir)]
 
-        except LookupError:
+    print("NLTK bundle extracted successfully.", flush=True)
+    print("NLTK data path:", data_dir, flush=True)
+    print("English stopwords file exists:", 
+          english.is_file(), flush=True)
 
-            try:
-                nltk.data.find(resource + ".zip")
+    from nltk.corpus import stopwords, wordnet
+    from nltk.stem import WordNetLemmatizer
+    from nltk import pos_tag
 
-            except LookupError:
-                raise RuntimeError(
-                    f"Missing NLTK resource: {resource}"
-                )
+    words = stopwords.words("english")
+    print("Stopwords loaded:", len(words), flush=True)
 
-    print("SpamLens NLTK resources ready.")
+    wordnet.synsets("email")
+    print("WordNet: READY", flush=True)
+
+    WordNetLemmatizer().lemmatize("emails")
+    print("Lemmatizer: READY", flush=True)
+
+    pos_tag(["This", "is", "an", "email"])
+    print("POS tagger: READY", flush=True)
+
+    print("SpamLens NLTK setup: PASSED", flush=True)

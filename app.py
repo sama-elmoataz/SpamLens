@@ -8,6 +8,8 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from src.nltk_setup import ensure_nltk_resources
+ensure_nltk_resources()
 from src.preprocessing import preprocess
 from src.inference import ROOT, ASSETS, FEATURES, REPS, artifact, predict_preprocessed, patterns, pairwise, contributions, extra_measures
 from src.demo_emails import DEMOS, SIM_DEMOS

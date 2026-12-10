@@ -667,692 +667,2485 @@ def overview():
         'as duplicate email text.'
     )
 
+
     # ==========================================
-    # INTERACTIVE PROJECT PIPELINE
+    # PRESENTATION PROJECT PIPELINE
     # ==========================================
 
-    st.subheader('Project Pipeline')
+    html('''
+    <style>
+
+    .sl-deck {
+        background:
+            radial-gradient(
+                ellipse at top right,
+                #142B4B,
+                #0B1425 55%
+            );
+        border: 1px solid #263B58;
+        border-radius: 20px;
+        padding: 30px;
+        margin: 14px 0;
+        color: #F1F5F9;
+    }
+
+    .sl-deck * {
+        box-sizing: border-box;
+    }
+
+    .sl-deck-kicker {
+        color: #60A5FA;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .sl-deck-title {
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 750;
+        letter-spacing: -1px;
+        line-height: 1.2;
+        color: #F8FAFC;
+        margin-bottom: 8px;
+    }
+
+    .sl-deck-subtitle {
+        color: #A9BBD2;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .sl-deck-progress {
+        height: 4px;
+        background: #233550;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 26px;
+    }
+
+    .sl-deck-progress-fill {
+        height: 100%;
+        background: linear-gradient(
+            90deg, #3B82F6, #2DD4BF
+        );
+        border-radius: 20px;
+    }
+
+    .sl-deck-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 28px;
+        align-items: center;
+    }
+
+    .sl-deck-section {
+        color: #60A5FA;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.7px;
+        margin: 18px 0 10px;
+    }
+
+    .sl-deck-point {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #D5DFED;
+        margin-bottom: 12px;
+    }
+
+    .sl-deck-dot {
+        width: 7px;
+        height: 7px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #60A5FA;
+        margin-top: 8px;
+    }
+
+    .sl-deck-why {
+        color: #B6C7DC;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .sl-deck-visual {
+        background: #0D192C;
+        border: 1px solid #263B58;
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .sl-deck-visual-label {
+        color: #8EA7C6;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 16px;
+    }
+
+    .sl-deck-flow {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sl-deck-node {
+        border: 1px solid #314965;
+        background: #14243D;
+        padding: 14px;
+        border-radius: 10px;
+        text-align: center;
+        color: #E2E8F0;
+        font-size: 13px;
+    }
+
+    .sl-deck-node strong {
+        display: block;
+        color: #F8FAFC;
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    .sl-deck-arrow {
+        color: #60A5FA;
+        font-size: 20px;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    .sl-deck-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .sl-deck-metric {
+        background: #14243D;
+        border: 1px solid #293F5C;
+        border-radius: 11px;
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .sl-deck-metric-value {
+        font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        color: #F1F5F9;
+        overflow-wrap: anywhere;
+    }
+
+    .sl-deck-metric-label {
+        color: #A3B6D0;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .sl-deck-bar-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: #D5DFED;
+        font-size: 12px;
+        margin: 14px 0 7px;
+    }
+
+    .sl-deck-bar {
+        height: 8px;
+        border-radius: 8px;
+        background: #233550;
+        overflow: hidden;
+    }
+
+    .sl-deck-bar-fill {
+        height: 100%;
+        border-radius: 8px;
+    }
+
+    .sl-deck-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+    }
+
+    .sl-deck-tag {
+        background: #14243D;
+        border: 1px solid #314965;
+        color: #BFDBFE;
+        border-radius: 7px;
+        padding: 7px 11px;
+        font-size: 12px;
+    }
+
+    .sl-deck-result {
+        border-top: 1px solid #2B405C;
+        padding-top: 20px;
+        margin-top: 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .sl-deck-result-number {
+        color: #5EEAD4;
+        font-size: clamp(26px, 3.2vw, 40px);
+        font-weight: 750;
+        letter-spacing: -1.4px;
+        line-height: 1.1;
+        flex-shrink: 0;
+    }
+
+    .sl-deck-result-label {
+        color: #5EEAD4;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 6px;
+    }
+
+    .sl-deck-result-text {
+        color: #C4D3E6;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .sl-deck-note {
+        color: #91A6C1;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 15px;
+    }
+
+    .sl-deck-split {
+        display: flex;
+        overflow: hidden;
+        height: 30px;
+        border-radius: 7px;
+        margin: 14px 0;
+    }
+
+    .sl-deck-split span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: white;
+    }
+
+    @media (max-width: 850px) {
+
+        .sl-deck-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .sl-deck {
+            padding: 20px;
+        }
+
+        .sl-deck-result {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+    }
+
+    </style>
+    ''')
+
+    st.subheader("Project Pipeline")
 
     st.caption(
-        'Explore each stage: objective, method, '
-        'interactive example and recorded results.'
+        "Research methodology · Six stages "
+        "from raw data to evaluated results"
     )
 
-    stages = [
-        ('Data Preparation', 'database'),
-        ('Preprocessing', 'filter_alt'),
-        ('Feature Extraction', 'data_object'),
-        ('Similarity Analysis', 'hub'),
-        ('Clustering', 'scatter_plot'),
-        ('Classification', 'verified_user')
+    deck_stages = [
+        "Data",
+        "Preprocessing",
+        "TF-IDF",
+        "Similarity",
+        "Clustering",
+        "Classification"
     ]
 
-    if 'ov_stage' not in st.session_state:
-        st.session_state['ov_stage'] = 0
+    if "sl_deck_stage" not in st.session_state:
+        st.session_state["sl_deck_stage"] = 0
 
-    def select_stage(i):
-        st.session_state['ov_stage'] = i
+    def select_deck_stage(index):
+        st.session_state["sl_deck_stage"] = index
 
-    current = st.session_state['ov_stage']
+    current = int(st.session_state["sl_deck_stage"])
 
-    for start in (0, 3):
+    if current not in range(6):
+        current = 0
+        st.session_state["sl_deck_stage"] = 0
+
+    for start_index in (0, 3):
 
         for j, col in enumerate(st.columns(3)):
 
-            i = start + j
-            name, icon = stages[i]
-
-            kwargs = (
-                {'icon': f':material/{icon}:'}
-                if 'icon' in inspect.signature(st.button).parameters
-                else {}
-            )
+            i = start_index + j
 
             col.button(
-                f'{i+1:02d}  {name}',
-                key=f'ovstage_{i}',
-                type='primary' if i == current else 'secondary',
+                f"{i+1:02d}  {deck_stages[i]}",
+                key=f"sl_deck_nav_{i}",
+                type="primary" if current == i else "secondary",
                 use_container_width=True,
-                on_click=select_stage,
-                args=(i,),
-                **kwargs
+                on_click=select_deck_stage,
+                args=(i,)
             )
 
-    def output(text):
+    # ------------------------------------------
+    # REUSABLE PRESENTATION COMPONENTS
+    # ------------------------------------------
+
+    def deck_metric(value, label):
+
+        return f'''
+        <div class="sl-deck-metric">
+            <div class="sl-deck-metric-value">
+                {value}
+            </div>
+            <div class="sl-deck-metric-label">
+                {label}
+            </div>
+        </div>
+        '''
+
+    def deck_bar(label, value, maximum, display, color):
+
+        width = (
+            min(100, max(0, value / maximum * 100))
+            if maximum > 0 else 0
+        )
+
+        return f'''
+        <div class="sl-deck-bar-label">
+            <span>{label}</span>
+            <strong>{display}</strong>
+        </div>
+        <div class="sl-deck-bar">
+            <div class="sl-deck-bar-fill"
+                style="width:{width:.2f}%;
+                background:{color};">
+            </div>
+        </div>
+        '''
+
+    def deck_slide(
+        number,
+        title,
+        subtitle,
+        points,
+        why,
+        visual,
+        result,
+        result_text,
+        note=""
+    ):
+
+        bullets = "".join(
+            f'''
+            <div class="sl-deck-point">
+                <span class="sl-deck-dot"></span>
+                <span>{point}</span>
+            </div>
+            '''
+            for point in points
+        )
+
+        note_html = (
+            f'<div class="sl-deck-note">{note}</div>'
+            if note else ""
+        )
+
         html(f'''
-        <div class="ov-output">
-            <small>RECORDED RESULT</small>
-            {text}
+        <div class="sl-deck">
+
+            <div class="sl-deck-kicker">
+                METHODOLOGY / {number:02d} OF 06
+            </div>
+
+            <div class="sl-deck-title">
+                {title}
+            </div>
+
+            <div class="sl-deck-subtitle">
+                {subtitle}
+            </div>
+
+            <div class="sl-deck-progress">
+                <div class="sl-deck-progress-fill"
+                    style="width:{number/6*100:.2f}%">
+                </div>
+            </div>
+
+            <div class="sl-deck-grid">
+
+                <div>
+
+                    <div class="sl-deck-section">
+                        WHAT WE DID
+                    </div>
+
+                    {bullets}
+
+                    <div class="sl-deck-section">
+                        WHY IT MATTERS
+                    </div>
+
+                    <div class="sl-deck-why">
+                        {why}
+                    </div>
+
+                </div>
+
+                <div class="sl-deck-visual">
+                    {visual}
+                </div>
+
+            </div>
+
+            <div class="sl-deck-result">
+
+                <div class="sl-deck-result-number">
+                    {result}
+                </div>
+
+                <div>
+                    <div class="sl-deck-result-label">
+                        KEY RESULT
+                    </div>
+
+                    <div class="sl-deck-result-text">
+                        {result_text}
+                    </div>
+                </div>
+
+            </div>
+
+            {note_html}
+
         </div>
         ''')
 
-    with st.container(border=True):
+    # ==========================================
+    # 01 - DATA PREPARATION
+    # ==========================================
 
-        html(f'''
-        <div class="ov-stage-title">
-            STAGE {current+1:02d} / 06
+    if current == 0:
+
+        visual = f'''
+        <div class="sl-deck-visual-label">
+            DATA PREPARATION FLOW
         </div>
-        ''')
 
-        st.markdown(f'### {stages[current][0]}')
+        <div class="sl-deck-flow">
 
-        left, right = st.columns([1, 1])
+            <div class="sl-deck-node">
+                <strong>{m["original"]:,}</strong>
+                Original email records
+            </div>
 
-        # ======================================
-        # STAGE 1: DATA PREPARATION & EDA
-        # ======================================
+            <div class="sl-deck-arrow">↓</div>
 
-        if current == 0:
+            <div class="sl-deck-node">
+                Missing values · Subject + Body · Empty records
+            </div>
 
-            with left:
+            <div class="sl-deck-arrow">↓</div>
 
-                st.markdown(
-                    '**Objective**\n\n'
-                    'Prepare reliable, labeled email '
-                    'records for analysis.'
+            <div class="sl-deck-node">
+                <strong>{total:,}</strong>
+                Prepared email records
+            </div>
+
+        </div>
+
+        <div class="sl-deck-metrics"
+            style="margin-top:14px">
+
+            {deck_metric(f"{spam:,}", "Spam emails")}
+            {deck_metric(f"{ham:,}", "Ham emails")}
+
+        </div>
+        '''
+
+        deck_slide(
+            1,
+            "Data Preparation & EDA",
+            "Building a reliable foundation for text mining.",
+            [
+                "Combined the email subject and message body.",
+                "Handled missing values and removed unusable records.",
+                "Explored class distribution and email lengths."
+            ],
+            "Reliable input data is essential for meaningful "
+            "similarity analysis and model evaluation.",
+            visual,
+            f"{total:,}",
+            "Prepared emails with approximately balanced "
+            "spam and ham classes."
+        )
+
+    # ==========================================
+    # 02 - TEXT PREPROCESSING
+    # ==========================================
+
+    elif current == 1:
+
+        vocab = ev.set_index(
+            "representation"
+        )["vocab_size_before_tfidf"]
+
+        clean_vocab = int(vocab.loc["clean"])
+        stem_vocab = int(vocab.loc["stemmed"])
+        lemma_vocab = int(vocab.loc["lemmatized"])
+
+        reduction = (
+            (clean_vocab - stem_vocab)
+            / clean_vocab * 100
+        )
+
+        visual = f'''
+        <div class="sl-deck-visual-label">
+            THREE TEXT REPRESENTATIONS
+        </div>
+
+        <div class="sl-deck-node">
+            Cleaned & tokenized text
+        </div>
+
+        <div class="sl-deck-arrow">↓</div>
+
+        <div class="sl-deck-tags">
+            <span class="sl-deck-tag">Clean</span>
+            <span class="sl-deck-tag">Porter Stemming</span>
+            <span class="sl-deck-tag">WordNet Lemmatization</span>
+        </div>
+
+        <div class="sl-deck-visual-label"
+            style="margin-top:22px">
+            VOCABULARY COMPARISON
+        </div>
+
+        {deck_bar(
+            "Clean",
+            clean_vocab,
+            clean_vocab,
+            f"{clean_vocab:,}",
+            "#60A5FA"
+        )}
+
+        {deck_bar(
+            "Stemmed",
+            stem_vocab,
+            clean_vocab,
+            f"{stem_vocab:,}",
+            "#2DD4BF"
+        )}
+
+        {deck_bar(
+            "Lemmatized",
+            lemma_vocab,
+            clean_vocab,
+            f"{lemma_vocab:,}",
+            "#A78BFA"
+        )}
+        '''
+
+        deck_slide(
+            2,
+            "Text Preprocessing",
+            "Reducing noise while comparing normalization methods.",
+            [
+                "Normalized text and removed unnecessary symbols.",
+                "Applied tokenization and stopword removal.",
+                "Created three independent text representations."
+            ],
+            "Different word forms can represent similar concepts. "
+            "Normalization reduces vocabulary variation and "
+            "helps reveal recurring patterns.",
+            visual,
+            f"{reduction:.2f}%",
+            "Vocabulary reduction using stemming "
+            "compared with clean text.",
+            "Stemming and lemmatization are alternative methods, "
+            "not consecutive preprocessing steps."
+        )
+
+    # ==========================================
+    # 03 - FEATURE EXTRACTION
+    # ==========================================
+
+    elif current == 2:
+
+        visual = f'''
+        <div class="sl-deck-visual-label">
+            TEXT TO NUMERICAL FEATURES
+        </div>
+
+        <div class="sl-deck-flow">
+
+            <div class="sl-deck-node">
+                "Win a free prize"
+            </div>
+
+            <div class="sl-deck-arrow">↓</div>
+
+            <div class="sl-deck-tags">
+                <span class="sl-deck-tag">win</span>
+                <span class="sl-deck-tag">free</span>
+                <span class="sl-deck-tag">prize</span>
+                <span class="sl-deck-tag">free prize</span>
+            </div>
+
+            <div class="sl-deck-arrow">↓</div>
+
+            <div class="sl-deck-node">
+                <strong>TF × IDF</strong>
+                Weighted numerical vector
+            </div>
+
+        </div>
+
+        <div class="sl-deck-metrics"
+            style="margin-top:15px">
+
+            {deck_metric("1–2", "N-gram range")}
+            {deck_metric("10,000", "Maximum features")}
+            {deck_metric("L2", "Normalization")}
+            {deck_metric("CSR", "Sparse matrix")}
+
+        </div>
+        '''
+
+        deck_slide(
+            3,
+            "TF-IDF Feature Extraction",
+            "Transforming unstructured text into numerical vectors.",
+            [
+                "Used TF-IDF to represent informative terms.",
+                "Included individual words and two-word phrases.",
+                "Generated a sparse feature matrix for each representation."
+            ],
+            "Machine learning algorithms require numerical input. "
+            "TF-IDF gives greater importance to informative terms "
+            "and reduces the influence of common words.",
+            visual,
+            "10,000",
+            f"Features per exploratory representation, "
+            f"forming a {total:,} × 10,000 matrix.",
+            "Classification uses separate vectorizers fitted "
+            "only on training data."
+        )
+
+    # ==========================================
+    # 04 - COSINE SIMILARITY
+    # ==========================================
+
+    elif current == 3:
+
+        sim = read_csv(
+            "similarity_representation_comparison.csv"
+        )
+
+        row = sim.loc[
+            sim["representation"] == "stemmed"
+        ].iloc[0]
+
+        visual = f'''
+        <div class="sl-deck-visual-label">
+            COSINE SIMILARITY
+        </div>
+
+        <svg viewBox="0 0 320 145"
+            style="width:100%;max-height:175px">
+
+            <line x1="35" y1="120"
+                x2="285" y2="120"
+                stroke="#334155"
+                stroke-width="1.5"/>
+
+            <line x1="35" y1="120"
+                x2="35" y2="12"
+                stroke="#334155"
+                stroke-width="1.5"/>
+
+            <line x1="35" y1="120"
+                x2="265" y2="55"
+                stroke="#60A5FA"
+                stroke-width="3.5"/>
+
+            <line x1="35" y1="120"
+                x2="235" y2="18"
+                stroke="#2DD4BF"
+                stroke-width="3.5"/>
+
+            <circle cx="265" cy="55" r="5"
+                fill="#60A5FA"/>
+
+            <circle cx="235" cy="18" r="5"
+                fill="#2DD4BF"/>
+
+            <path d="M91 104 A58 58 0 0 0 86 94"
+                fill="none"
+                stroke="#CBD5E1"
+                stroke-width="1.5"/>
+
+            <text x="102" y="98"
+                fill="#CBD5E1"
+                font-size="14">θ</text>
+
+            <text x="275" y="52"
+                fill="#60A5FA"
+                font-size="12">A</text>
+
+            <text x="244" y="16"
+                fill="#2DD4BF"
+                font-size="12">B</text>
+
+        </svg>
+
+        <div class="sl-deck-note">
+            Smaller angle → higher cosine similarity
+        </div>
+
+        <div class="sl-deck-visual-label"
+            style="margin-top:20px">
+            RECORDED MEAN SIMILARITY · STEMMED
+        </div>
+
+        <div class="sl-deck-metrics">
+
+            {deck_metric(
+                f'{row["spam-spam mean"]:.4f}',
+                "Spam – Spam"
+            )}
+
+            {deck_metric(
+                f'{row["ham-ham mean"]:.4f}',
+                "Ham – Ham"
+            )}
+
+            {deck_metric(
+                f'{row["spam-ham mean"]:.4f}',
+                "Spam – Ham"
+            )}
+
+            {deck_metric("4,000", "Sampled emails")}
+
+        </div>
+        '''
+
+        deck_slide(
+            4,
+            "Cosine Similarity Analysis",
+            "Measuring similarity between email content.",
+            [
+                "Compared TF-IDF vectors using cosine similarity.",
+                "Sampled 2,000 spam and 2,000 ham emails.",
+                "Compared within-class and cross-class similarity."
+            ],
+            "Cosine similarity compares vector direction "
+            "rather than magnitude, making it useful "
+            "for emails of different lengths.",
+            visual,
+            "4,000",
+            "Sampled emails showed higher average within-class "
+            "similarity than cross-class similarity across "
+            "all three representations.",
+            "Absolute similarity values remain low because "
+            "email content is highly diverse."
+        )
+
+    # ==========================================
+    # 05 - CLUSTERING
+    # ==========================================
+
+    elif current == 4:
+
+        lemma_sil = float(
+            ev.loc[
+                ev.representation == "lemmatized",
+                "silhouette"
+            ].iloc[0]
+        )
+
+        visual = f'''
+        <div class="sl-deck-visual-label">
+            UNSUPERVISED PATTERN DISCOVERY
+        </div>
+
+        <svg viewBox="0 0 320 180"
+            style="width:100%;max-height:200px">
+
+            <circle cx="75" cy="60" r="39"
+                fill="#60A5FA" fill-opacity=".06"
+                stroke="#60A5FA" stroke-dasharray="4 4"/>
+
+            <circle cx="235" cy="55" r="38"
+                fill="#2DD4BF" fill-opacity=".06"
+                stroke="#2DD4BF" stroke-dasharray="4 4"/>
+
+            <circle cx="155" cy="133" r="37"
+                fill="#A78BFA" fill-opacity=".06"
+                stroke="#A78BFA" stroke-dasharray="4 4"/>
+
+            {
+                "".join(
+                    f'<circle cx="{x}" cy="{y}" r="4" fill="{c}"/>'
+                    for x, y, c in [
+                        (55,45,"#60A5FA"),
+                        (80,40,"#60A5FA"),
+                        (92,68,"#60A5FA"),
+                        (60,78,"#60A5FA"),
+                        (210,42,"#2DD4BF"),
+                        (245,32,"#2DD4BF"),
+                        (250,72,"#2DD4BF"),
+                        (218,70,"#2DD4BF"),
+                        (135,115,"#A78BFA"),
+                        (175,112,"#A78BFA"),
+                        (165,150,"#A78BFA"),
+                        (132,148,"#A78BFA")
+                    ]
                 )
+            }
 
-                st.markdown(
-                    '**Method**\n'
-                    '- Fill missing subject/message with empty strings.\n'
-                    '- Combine both fields; remove empty text and invalid labels.\n'
-                    '- Drop exact duplicate rows and reset index.\n'
-                    '- EDA: inspect class balance and email lengths.'
-                )
+            <circle cx="75" cy="60" r="7" fill="#60A5FA"/>
+            <circle cx="235" cy="55" r="7" fill="#2DD4BF"/>
+            <circle cx="155" cy="133" r="7" fill="#A78BFA"/>
 
-                st.markdown(
-                    '**Why?** Preserve useful content '
-                    'while removing unusable records.'
-                )
+        </svg>
 
-            with right:
+        <div class="sl-deck-visual-label">
+            EXAMPLES OF DISCOVERED THEMES
+        </div>
 
-                st.markdown('**Visual example**')
+        <div class="sl-deck-tags">
+            <span class="sl-deck-tag">Banking phishing</span>
+            <span class="sl-deck-tag">Lottery & prizes</span>
+            <span class="sl-deck-tag">Investment offers</span>
+            <span class="sl-deck-tag">Software promotions</span>
+        </div>
 
-                subject = st.text_input(
-                    'Subject',
-                    'Congratulations!',
-                    key='ov_subject'
-                )
+        <div class="sl-deck-metrics">
 
-                body = st.text_input(
-                    'Message',
-                    'You have won a free prize.',
-                    key='ov_body'
-                )
+            {deck_metric(f"{spam:,}", "Spam emails")}
+            {deck_metric(str(cluster_k), "Selected clusters")}
+            {deck_metric(f"{lemma_sil:.4f}", "Lemma silhouette")}
+            {deck_metric("K-Means", "Algorithm")}
 
-                st.markdown('**Combined text**')
+        </div>
+        '''
 
-                st.info(
-                    (subject + ' ' + body).strip()
-                    or 'Empty text: record would be removed.'
-                )
+        deck_slide(
+            5,
+            "Spam Pattern Discovery",
+            "Discovering recurring spam themes without subtype labels.",
+            [
+                "Applied K-Means to known spam emails only.",
+                "Selected K using silhouette-based comparison.",
+                "Interpreted clusters using top terms and sampled emails."
+            ],
+            "Spam detection tells us whether an email is spam. "
+            "Clustering helps us understand recurring themes "
+            "within the spam category.",
+            visual,
+            f"{cluster_k} clusters",
+            "Recurring themes were identified, including "
+            "phishing, lottery messages and promotional campaigns.",
+            "Illustrative cluster diagram. Actual silhouette scores "
+            "are low, and some clusters contain mixed themes."
+        )
 
-            output(
-                f'<b>{m["original"]:,} to {total:,} emails</b>'
-                f' | {spam:,} spam and {ham:,} ham.'
+    # ==========================================
+    # 06 - CLASSIFICATION & EVALUATION
+    # ==========================================
+
+    elif current == 5:
+
+        visual = f'''
+        <div class="sl-deck-visual-label">
+            SUPERVISED SPAM CLASSIFICATION
+        </div>
+
+        <div class="sl-deck-flow">
+
+            <div class="sl-deck-node">
+                New email
+            </div>
+
+            <div class="sl-deck-arrow">↓</div>
+
+            <div class="sl-deck-node">
+                Preprocessing + TF-IDF
+            </div>
+
+            <div class="sl-deck-arrow">↓</div>
+
+            <div class="sl-deck-node">
+                <strong>KNN · K = {knn_k}</strong>
+                Cosine distance + majority voting
+            </div>
+
+        </div>
+
+        <div class="sl-deck-metrics"
+            style="margin-top:15px">
+
+            {deck_metric(
+                f"{best.knn_accuracy:.2%}",
+                "Best test accuracy"
+            )}
+
+            {deck_metric(
+                f"{best.knn_f1:.2%}",
+                "Best model F1-score"
+            )}
+
+            {deck_metric(
+                f'{m["test"]:,}',
+                "Test emails"
+            )}
+
+            {deck_metric(
+                rep_names[best_rep],
+                "Best representation"
+            )}
+
+        </div>
+
+        <div class="sl-deck-visual-label"
+            style="margin-top:20px">
+            DATA SPLIT DURING MODEL SELECTION
+        </div>
+
+        <div class="sl-deck-split">
+
+            <span style="width:64%;background:#2563EB">
+                64%
+            </span>
+
+            <span style="width:16%;background:#7C3AED">
+                16%
+            </span>
+
+            <span style="width:20%;background:#0D9488">
+                20%
+            </span>
+
+        </div>
+
+        <div class="sl-deck-note">
+            Training · Validation · Testing
+        </div>
+        '''
+
+        deck_slide(
+            6,
+            "Spam Classification & Evaluation",
+            "Predicting spam or ham using similarity-based learning.",
+            [
+                "Trained KNN using cosine distance.",
+                "Selected five neighbors using validation F1-score.",
+                "Evaluated accuracy, precision, recall and F1-score "
+                "on held-out test data."
+            ],
+            "Similar emails often share the same class. "
+            "KNN uses nearby labeled examples to make "
+            "interpretable predictions.",
+            visual,
+            f"{best.knn_accuracy:.2%}",
+            f"{rep_names[best_rep]} achieved the strongest "
+            f"observed test accuracy, with {correct:,} "
+            f"correct predictions.",
+            "KNN and K-Means are separate models. "
+            "Test accuracy is not a guarantee of real-world "
+            "performance; duplicate-text overlap remains a limitation."
+        )
+
+
+    # ==========================================
+    # PRESENTATION RESEARCH RESULTS
+    # ==========================================
+
+    REP_COLORS = {
+        "Clean": "#60A5FA",
+        "Stemmed": "#2DD4BF",
+        "Lemmatized": "#A78BFA"
+    }
+
+    REP_ORDER = [
+        "Clean",
+        "Stemmed",
+        "Lemmatized"
+    ]
+
+    def research_chart(fig, key, height=320):
+
+        fig.update_layout(
+            template="plotly_dark",
+            height=height,
+            paper_bgcolor="#0D192C",
+            plot_bgcolor="#0D192C",
+            font=dict(
+                family="Arial",
+                color="#D5DFED",
+                size=12
+            ),
+            margin=dict(
+                l=45,
+                r=25,
+                t=65,
+                b=55
+            ),
+            title=dict(
+                font=dict(
+                    size=16,
+                    color="#F1F5F9"
+                ),
+                x=0.04
+            ),
+            legend=dict(
+                orientation="h",
+                y=-0.20,
+                x=0
+            ),
+            legend_title_text="",
+            hoverlabel=dict(
+                bgcolor="#14243D",
+                font_color="#FFFFFF"
             )
-
-            st.caption(
-                'Notebook 1: Data preparation and EDA.'
-            )
-
-        # ======================================
-        # STAGE 2: TEXT PREPROCESSING
-        # ======================================
-
-        elif current == 1:
-
-            with left:
-
-                st.markdown(
-                    '**Objective**\n\n'
-                    'Reduce textual noise and compare '
-                    'three independent representations.'
-                )
-
-                st.markdown(
-                    '**Method**\n'
-                    '- Lowercase and decode HTML; remove tags, '
-                    'URLs, email addresses and non-ASCII '
-                    'letters/symbols (keep digits).\n'
-                    '- Treebank tokenization and stopword removal; '
-                    'preserve no, not, nor.\n'
-                    '- Porter stemming and POS-aware WordNet '
-                    'lemmatization, independently.'
-                )
-
-                st.markdown(
-                    '**Why?** Reduce vocabulary variation; '
-                    'stemming is more aggressive, while '
-                    'lemmatization preserves linguistic forms.'
-                )
-
-            with right:
-
-                st.markdown('**Live preprocessing example**')
-
-                example = st.text_input(
-                    'Try a sentence',
-                    'Customers are receiving discounted offers!',
-                    key='ov_pre_new'
-                )
-
-                try:
-
-                    t = preprocess('', example)
-
-                    for r in REPS:
-
-                        st.markdown(f'**{REPS[r]}**')
-                        st.write(t[r] or '(empty)')
-
-                except LookupError:
-
-                    st.warning(
-                        'Run python setup_nltk.py '
-                        'to enable this example.'
-                    )
-
-                v = ev[
-                    ['representation', 'vocab_size_before_tfidf']
-                ].copy()
-
-                showfig(
-                    px.bar(
-                        v,
-                        x='representation',
-                        y='vocab_size_before_tfidf',
-                        color='representation',
-                        color_discrete_sequence=COLORS,
-                        labels={
-                            'vocab_size_before_tfidf': 'Unique words',
-                            'representation': 'Representation'
-                        }
-                    )
-                )
-
-            output(
-                'Stemming gives the largest vocabulary '
-                'reduction: 15.86% vs clean text.'
-            )
-
-            st.caption(
-                'Notebook 2: Text preprocessing.'
-            )
-
-        # ======================================
-        # STAGE 3: TF-IDF FEATURE EXTRACTION
-        # ======================================
-
-        elif current == 2:
-
-            with left:
-
-                st.markdown(
-                    '**Objective**\n\n'
-                    'Convert text into weighted numeric vectors.'
-                )
-
-                st.latex(
-                    r'TF=1+\ln(c),\quad '
-                    r'IDF=1+\ln\frac{1+N}{1+DF}'
-                )
-
-                st.latex(
-                    r'w=TF\times IDF,\quad '
-                    r'\hat{x}=x/\|x\|_2'
-                )
-
-                st.markdown(
-                    '**Settings**\n'
-                    '- 10,000 maximum features; unigrams + bigrams.\n'
-                    '- min_df = 2; max_df = 0.95.\n'
-                    '- Sublinear TF; L2 normalization; CSR sparse storage.'
-                )
-
-                st.markdown(
-                    '**Why?** Downweight common terms '
-                    'and reduce the impact of repeated '
-                    'words and document length.'
-                )
-
-            with right:
-
-                st.markdown(
-                    '**Interactive TF-IDF calculator**'
-                )
-
-                n = st.slider(
-                    'Corpus documents',
-                    10, 1000, 100,
-                    key='ov_tfidf_n'
-                )
-
-                d = st.slider(
-                    'Documents containing term',
-                    1, n, min(10, n),
-                    key='ov_tfidf_df'
-                )
-
-                f = st.slider(
-                    'Occurrences in this email',
-                    1, 20, 3,
-                    key='ov_tfidf_freq'
-                )
-
-                tf = 1 + math.log(f)
-
-                idf = 1 + math.log(
-                    (1 + n) / (1 + d)
-                )
-
-                c1, c2, c3 = st.columns(3)
-
-                c1.metric('TF', f'{tf:.2f}')
-                c2.metric('IDF', f'{idf:.2f}')
-                c3.metric('Weight', f'{tf*idf:.2f}')
-
-                st.caption(
-                    'Illustrative weight before L2 normalization. '
-                    'Example bigrams: free prize, win money.'
-                )
-
-                sp = pd.DataFrame([
-                    {
-                        'Representation': rep_names[r],
-                        'Sparsity (%)':
-                            m['representations'][r]['sparsity']
-                    }
-                    for r in REPS
-                ])
-
-                st.dataframe(
-                    sp.round(2),
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-            output(
-                f'<b>{total:,} x 10,000</b> '
-                'exploratory matrix per representation; '
-                'separate train-only vectorizers for classification.'
-            )
-
-            st.caption(
-                'Notebook 3: Feature extraction.'
-            )
-
-        # ======================================
-        # STAGE 4: COSINE SIMILARITY
-        # ======================================
-
-        elif current == 3:
-
-            with left:
-
-                st.markdown(
-                    '**Objective**\n\n'
-                    'Measure lexical similarity between email vectors.'
-                )
-
-                st.latex(
-                    r'\cos(A,B)=\frac{A\cdot B}{\|A\|\|B\|}'
-                )
-
-                st.markdown(
-                    '**Method**\n'
-                    '- Compare 2,000 spam and 2,000 ham emails.\n'
-                    '- Measure spam-spam, ham-ham and spam-ham similarity.\n'
-                    '- Exclude self-pairs and duplicate symmetric pairs.'
-                )
-
-                st.markdown(
-                    '**Why?** Compare vector direction rather '
-                    'than magnitude. Nonnegative TF-IDF vectors '
-                    'have cosine similarity between 0 and 1 '
-                    'when nonzero.'
-                )
-
-            with right:
-
-                st.markdown(
-                    '**Interactive angle explorer**'
-                )
-
-                angle = st.slider(
-                    'Angle between vectors',
-                    0, 90, 35,
-                    key='ov_cos_angle'
-                )
-
-                rad = math.radians(angle)
-
-                fig = go.Figure()
-
-                for name, x, y, color in [
-                    ('A', 1, 0, BLUE),
-                    ('B', math.cos(rad), math.sin(rad), TEAL)
-                ]:
-
-                    fig.add_trace(
-                        go.Scatter(
-                            x=[0, x],
-                            y=[0, y],
-                            mode='lines+markers',
-                            name=name,
-                            line=dict(
-                                width=4,
-                                color=color
-                            )
-                        )
-                    )
-
-                fig.update_xaxes(
-                    range=[-.1, 1.15]
-                )
-
-                fig.update_yaxes(
-                    range=[-.1, 1.15],
-                    scaleanchor='x'
-                )
-
-                fig.update_layout(height=260)
-
-                showfig(fig)
-
-                st.metric(
-                    'Cosine similarity',
-                    f'{math.cos(rad):.4f}'
-                )
-
-                sim = read_csv(
-                    'similarity_representation_comparison.csv'
-                )
-
-                st.dataframe(
-                    sim[[
-                        'representation',
-                        'spam-spam mean',
-                        'ham-ham mean',
-                        'spam-ham mean'
-                    ]],
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-            output(
-                'Within-class mean similarity exceeds '
-                'cross-class mean similarity for all three '
-                'representations; absolute means remain low.'
-            )
-
-            st.caption(
-                'Notebook 4: Similarity analysis.'
-            )
-
-        # ======================================
-        # STAGE 5: K-MEANS CLUSTERING
-        # ======================================
-
-        elif current == 4:
-
-            with left:
-
-                st.markdown(
-                    '**Objective**\n\n'
-                    'Discover recurring themes within known '
-                    'spam emails without subtype labels.'
-                )
-
-                st.latex(
-                    r'J=\sum_{j=1}^{K}'
-                    r'\sum_{x_i\in C_j}\|x_i-\mu_j\|^2'
-                )
-
-                st.markdown(
-                    '**Method**\n'
-                    '- Standard K-Means: initialize centroids, '
-                    'assign by Euclidean distance, update means, repeat.\n'
-                    f'- Fit on {spam:,} spam emails; '
-                    'n_init = 10, random_state = 42.\n'
-                    '- Choose K by mean silhouette among eligible K >= 5.\n'
-                    '- Interpret top centroid terms and sample emails.'
-                )
-
-                st.markdown(
-                    '**Evaluation**\n'
-                    '- Silhouette: higher is better.\n'
-                    '- Davies-Bouldin: lower is better '
-                    '(100-component SVD).\n'
-                    '- Standard K-Means is not spherical K-Means.'
-                )
-
-            with right:
-
-                st.markdown(
-                    '**Recorded K selection**'
-                )
-
-                fig = px.line(
-                    k_results,
-                    x='k',
-                    y='silhouette',
-                    color='representation',
-                    markers=True,
-                    color_discrete_sequence=COLORS
-                )
-
-                explore_k = st.select_slider(
-                    'Explore tested K',
-                    options=sorted(
-                        k_results.k.unique().tolist()
+        )
+
+        fig.update_xaxes(
+            gridcolor="#223550",
+            linecolor="#314965",
+            zeroline=False
+        )
+
+        fig.update_yaxes(
+            gridcolor="#223550",
+            linecolor="#314965",
+            zeroline=False
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            theme=None,
+            key=f"sl_research_{key}",
+            config={
+                "displaylogo": False,
+                "displayModeBar": False,
+                "responsive": True
+            }
+        )
+
+    def research_heading(title, description):
+
+        html(f"""
+        <div style="
+            margin-top:22px;
+            margin-bottom:15px;
+        ">
+            <div style="
+                color:#64748B;
+                font-size:10px;
+                font-weight:700;
+                letter-spacing:2px;
+            ">
+                RESEARCH EVIDENCE
+            </div>
+
+            <div style="
+                font-size:24px;
+                font-weight:750;
+                margin:6px 0;
+            ">
+                {title}
+            </div>
+
+            <div style="
+                color:#64748B;
+                font-size:13px;
+            ">
+                {description}
+            </div>
+        </div>
+        """)
+
+    def research_insight(text):
+
+        html(f"""
+        <div style="
+            background:#14243D;
+            border-left:3px solid #2DD4BF;
+            border-radius:8px;
+            padding:15px 18px;
+            margin:8px 0 18px;
+        ">
+            <div style="
+                color:#5EEAD4;
+                font-size:10px;
+                font-weight:700;
+                letter-spacing:1.5px;
+                margin-bottom:6px;
+            ">
+                KEY FINDING
+            </div>
+
+            <div style="
+                color:#E2E8F0;
+                font-size:14px;
+                line-height:1.6;
+            ">
+                {text}
+            </div>
+        </div>
+        """)
+
+    def research_metrics(items):
+
+        cols = st.columns(len(items))
+
+        for col, (label, value) in zip(cols, items):
+
+            with col:
+
+                html(f"""
+                <div class="sl-deck-metric">
+                    <div class="sl-deck-metric-value">
+                        {value}
+                    </div>
+
+                    <div class="sl-deck-metric-label">
+                        {label}
+                    </div>
+                </div>
+                """)
+
+    def representation_bar(
+        data,
+        metric,
+        title,
+        ylabel,
+        decimals=2,
+        suffix=""
+    ):
+
+        data = data.copy()
+
+        data["Representation"] = (
+            data["representation"].map(rep_names)
+        )
+
+        data["Display"] = data[metric].map(
+            lambda x: f"{x:,.{decimals}f}{suffix}"
+        )
+
+        fig = px.bar(
+            data,
+            x="Representation",
+            y=metric,
+            color="Representation",
+            text="Display",
+            color_discrete_map=REP_COLORS,
+            category_orders={
+                "Representation": REP_ORDER
+            },
+            title=title,
+            labels={metric: ylabel}
+        )
+
+        fig.update_traces(
+            textposition="outside",
+            cliponaxis=False
+        )
+
+        fig.update_layout(
+            showlegend=False
+        )
+
+        fig.update_yaxes(
+            rangemode="tozero"
+        )
+
+        return fig
+
+    # ==========================================
+    # STAGE 01 — DATA PREPARATION RESULTS
+    # ==========================================
+
+    if current == 0:
+
+        research_heading(
+            "Dataset Analysis",
+            "Class balance, email lengths and data quality."
+        )
+
+        a, b = st.columns([1, 1.5])
+
+        with a:
+
+            fig = go.Figure(
+                go.Pie(
+                    labels=["Spam", "Ham"],
+                    values=[spam, ham],
+                    hole=0.70,
+                    marker=dict(
+                        colors=[
+                            "#60A5FA",
+                            "#2DD4BF"
+                        ]
                     ),
-                    value=cluster_k,
-                    key='ov_cluster_k'
+                    textinfo="percent",
+                    sort=False
                 )
-
-                fig.add_vline(
-                    x=explore_k,
-                    line_dash='dash',
-                    line_color=GRAY
-                )
-
-                fig.update_layout(height=270)
-
-                showfig(fig)
-
-                st.caption(
-                    f'K={explore_k}: mean silhouette '
-                    f'{k_results.loc[k_results.k==explore_k, "silhouette"].mean():.4f}. '
-                    'Recorded results; no retraining.'
-                )
-
-                st.caption(
-                    'Example themes: software offers, '
-                    'pharmacy promotions, lottery '
-                    'and stock promotions.'
-                )
-
-                st.dataframe(
-                    ev[[
-                        'representation',
-                        'silhouette',
-                        'davies_bouldin'
-                    ]],
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-            sc = read_csv(
-                'ai_assisted_cluster_scores.csv'
             )
 
-            sample = (
-                sc.correct.sum() / sc.checked.sum()
+            fig.add_annotation(
+                text=f"<b>{total:,}</b><br>Emails",
+                x=0.5,
+                y=0.5,
+                showarrow=False,
+                font=dict(size=20)
             )
 
-            weighted = np.average(
-                sc.correct / sc.checked,
-                weights=sc.cluster_size
+            fig.update_layout(
+                title="Class Distribution"
             )
 
-            output(
-                f'<b>{cluster_k} clusters per representation</b>'
-                ' | Best eligible tested K; low silhouette '
-                'indicates weak separation. '
-                f'AI-assisted theme review: {sample:.1%} sample agreement; '
-                f'{weighted:.1%} size-weighted '
-                '(not independent human validation).'
+            research_chart(
+                fig,
+                "data_distribution",
+                340
+            )
+
+        with b:
+
+            hist = read_csv(
+                "word_histogram.csv"
+            ).copy()
+
+            hist["Class"] = (
+                hist["Class"].str.capitalize()
+            )
+
+            fig = px.bar(
+                hist,
+                x="Words",
+                y="Count",
+                color="Class",
+                barmode="overlay",
+                opacity=0.65,
+                color_discrete_map={
+                    "Spam": "#60A5FA",
+                    "Ham": "#2DD4BF"
+                },
+                title="Email Length Distribution",
+                labels={
+                    "Words": "Words per email (bin midpoint)",
+                    "Count": "Email count"
+                }
+            )
+
+            research_chart(
+                fig,
+                "data_lengths",
+                340
+            )
+
+        research_insight(
+            "Spam and ham are approximately balanced. "
+            "Email lengths overlap substantially, "
+            "so length alone cannot reliably distinguish "
+            "spam from legitimate emails."
+        )
+
+        with st.expander(
+            "Data quality & cleaning results"
+        ):
+
+            research_metrics([
+                ("Original emails", f'{m["original"]:,}'),
+                ("Prepared emails", f"{total:,}"),
+                ("Removed records", f'{m["original"]-total:,}'),
+                (
+                    "Exact duplicate raw rows",
+                    m["raw_exact_duplicate_rows"]
+                )
+            ])
+
+            missing = pd.DataFrame({
+                "Field": list(m["raw_missing"].keys()),
+                "Missing values": list(
+                    m["raw_missing"].values()
+                )
+            })
+
+            fig = px.bar(
+                missing,
+                x="Field",
+                y="Missing values",
+                text_auto=True,
+                title="Missing Values Before Cleaning",
+                color_discrete_sequence=["#60A5FA"]
+            )
+
+            research_chart(
+                fig,
+                "data_missing"
+            )
+
+            st.dataframe(
+                read_csv("length_summary.csv"),
+                hide_index=True,
+                use_container_width=True
             )
 
             st.caption(
-                'Notebook 5: Clustering; '
-                'notebook 6: final evaluation.'
+                "Exact duplicate rows are different "
+                "from duplicate email text."
             )
 
-        # ======================================
-        # STAGE 6: KNN CLASSIFICATION
-        # ======================================
+    # ==========================================
+    # STAGE 02 — PREPROCESSING RESULTS
+    # ==========================================
 
-        else:
+    elif current == 1:
 
-            with left:
+        research_heading(
+            "Preprocessing Comparison",
+            "How normalization affects vocabulary size."
+        )
+
+        v = ev[
+            [
+                "representation",
+                "vocab_size_before_tfidf"
+            ]
+        ].copy()
+
+        baseline = float(
+            v.loc[
+                v.representation == "clean",
+                "vocab_size_before_tfidf"
+            ].iloc[0]
+        )
+
+        v["Reduction (%)"] = (
+            100 * (
+                1 - v.vocab_size_before_tfidf / baseline
+            )
+        )
+
+        a, b = st.columns(2)
+
+        with a:
+
+            fig = representation_bar(
+                v,
+                "vocab_size_before_tfidf",
+                "Vocabulary Size",
+                "Unique terms",
+                decimals=0
+            )
+
+            research_chart(
+                fig,
+                "pre_vocab"
+            )
+
+        with b:
+
+            fig = representation_bar(
+                v,
+                "Reduction (%)",
+                "Vocabulary Reduction",
+                "Reduction (%)",
+                decimals=2,
+                suffix="%"
+            )
+
+            research_chart(
+                fig,
+                "pre_reduction"
+            )
+
+        research_insight(
+            "Stemming produces the largest vocabulary "
+            "reduction because it aggressively merges "
+            "different word forms. Lemmatization preserves "
+            "more linguistically meaningful words."
+        )
+
+        st.markdown("#### Preprocessing Example")
+
+        example = (
+            "Customers are receiving discounted offers!"
+        )
+
+        trace = preprocess("", example)
+
+        st.caption(f"Original text: {example}")
+
+        cols = st.columns(3)
+
+        for col, rep in zip(
+            cols,
+            ["clean", "stemmed", "lemmatized"]
+        ):
+
+            with col:
 
                 st.markdown(
-                    '**Objective**\n\n'
-                    'Predict spam or ham for held-out email records.'
+                    f"**{rep_names[rep]}**"
                 )
 
-                st.latex(
-                    r'd_{cos}(A,B)=1-\cos(A,B)'
+                st.code(
+                    trace[rep] or "(empty)",
+                    language=None
                 )
 
-                st.markdown(
-                    '**Method**\n'
-                    '- Stratified split: 64% inner training, '
-                    '16% validation, 20% test.\n'
-                    '- Fit TF-IDF on training only.\n'
-                    '- Select K by validation F1 on lemmatized text; '
-                    f'reuse K={knn_k} across all representations.\n'
-                    f'- Refit on {m["train"]:,} development emails; '
-                    f'test on {m["test"]:,} emails.\n'
-                    '- Cosine-distance KNN, brute-force search, '
-                    'uniform voting.'
+        st.caption(
+            "Stemming and lemmatization are "
+            "independent alternatives."
+        )
+
+    # ==========================================
+    # STAGE 03 — TF-IDF RESULTS
+    # ==========================================
+
+    elif current == 2:
+
+        research_heading(
+            "Feature Matrix Analysis",
+            "Comparing the numerical representations."
+        )
+
+        sparsity = pd.DataFrame([
+            {
+                "representation": r,
+                "Sparsity (%)":
+                    m["representations"][r]["sparsity"]
+            }
+            for r in [
+                "clean",
+                "stemmed",
+                "lemmatized"
+            ]
+        ])
+
+        sparsity["Nonzero (%)"] = (
+            100 - sparsity["Sparsity (%)"]
+        )
+
+        a, b = st.columns(2)
+
+        with a:
+
+            fig = representation_bar(
+                sparsity,
+                "Sparsity (%)",
+                "Matrix Sparsity",
+                "Zero entries (%)",
+                decimals=2,
+                suffix="%"
+            )
+
+            fig.update_yaxes(
+                range=[0, 110]
+            )
+
+            research_chart(
+                fig,
+                "tfidf_sparsity"
+            )
+
+        with b:
+
+            fig = representation_bar(
+                sparsity,
+                "Nonzero (%)",
+                "Nonzero Features",
+                "Nonzero entries (%)",
+                decimals=2,
+                suffix="%"
+            )
+
+            research_chart(
+                fig,
+                "tfidf_density"
+            )
+
+        research_insight(
+            "Approximately 99% of the matrix entries "
+            "are zero. Sparse CSR storage avoids storing "
+            "every zero explicitly and reduces memory usage."
+        )
+
+        with st.expander(
+            "TF-IDF configuration & matrix statistics"
+        ):
+
+            parameters = pd.DataFrame([
+                ["Maximum features", "10,000"],
+                ["N-gram range", "1–2"],
+                ["Minimum document frequency", "2"],
+                ["Maximum document frequency", "95%"],
+                ["Sublinear TF", "Enabled"],
+                ["Normalization", "L2"],
+                ["Storage format", "CSR sparse matrix"]
+            ], columns=["Parameter", "Value"])
+
+            st.dataframe(
+                parameters,
+                hide_index=True,
+                use_container_width=True
+            )
+
+            stats = pd.DataFrame(
+                m["representations"]
+            ).T.drop(
+                columns=["svd_variance"],
+                errors="ignore"
+            )
+
+            st.dataframe(
+                stats,
+                use_container_width=True
+            )
+
+            st.latex(
+                r"TF=1+\ln(c),\quad "
+                r"IDF=1+\ln\frac{1+N}{1+DF}"
+            )
+
+            st.latex(
+                r"w=TF\times IDF"
+            )
+
+            st.caption(
+                "The final feature vectors are L2-normalized. "
+                "Classification uses a separate train-fitted "
+                "TF-IDF vectorizer."
+            )
+
+    # ==========================================
+    # STAGE 04 — SIMILARITY RESULTS
+    # ==========================================
+
+    elif current == 3:
+
+        research_heading(
+            "Email Similarity Analysis",
+            "Comparing similarity within and between classes."
+        )
+
+        sim = read_csv(
+            "similarity_representation_comparison.csv"
+        ).copy()
+
+        sim["Representation"] = (
+            sim.representation.map(rep_names)
+        )
+
+        long = sim.melt(
+            id_vars="Representation",
+            value_vars=[
+                "spam-spam mean",
+                "ham-ham mean",
+                "spam-ham mean"
+            ],
+            var_name="Pair",
+            value_name="Mean similarity"
+        )
+
+        long["Pair"] = long["Pair"].map({
+            "spam-spam mean": "Spam – Spam",
+            "ham-ham mean": "Ham – Ham",
+            "spam-ham mean": "Spam – Ham"
+        })
+
+        fig = px.bar(
+            long,
+            x="Representation",
+            y="Mean similarity",
+            color="Pair",
+            barmode="group",
+            text_auto=".4f",
+            title="Mean Cosine Similarity",
+            color_discrete_map={
+                "Spam – Spam": "#60A5FA",
+                "Ham – Ham": "#2DD4BF",
+                "Spam – Ham": "#A78BFA"
+            },
+            category_orders={
+                "Representation": REP_ORDER
+            }
+        )
+
+        research_chart(
+            fig,
+            "sim_pair_comparison",
+            370
+        )
+
+        n = read_csv(
+            "similarity_nearest_neighbour.csv"
+        ).copy()
+
+        n["Representation"] = (
+            n.representation.map(rep_names)
+        )
+
+        n["Class"] = (
+            n["class"].astype(str).str.capitalize()
+        )
+
+        fig = px.bar(
+            n,
+            x="Representation",
+            y="mean_nearest_neighbour_sim",
+            color="Class",
+            barmode="group",
+            text_auto=".3f",
+            title="Mean Nearest-Neighbor Similarity",
+            labels={
+                "mean_nearest_neighbour_sim":
+                    "Mean nearest-neighbor similarity"
+            },
+            color_discrete_map={
+                "Spam": "#60A5FA",
+                "Ham": "#2DD4BF"
+            },
+            category_orders={
+                "Representation": REP_ORDER
+            }
+        )
+
+        research_chart(
+            fig,
+            "sim_neighbors",
+            350
+        )
+
+        research_insight(
+            "Within-class mean similarity is higher "
+            "than cross-class mean similarity. "
+            "Nearest-neighbor analysis also helps reveal "
+            "repeated email templates and campaigns."
+        )
+
+        with st.expander(
+            "Similarity heatmap & detailed statistics"
+        ):
+
+            figure_file(
+                "similarity_heatmap.png",
+                "Original notebook similarity heatmap"
+            )
+
+            st.dataframe(
+                read_csv("similarity_statistics.csv"),
+                hide_index=True,
+                use_container_width=True
+            )
+
+            st.latex(
+                r"\cos(A,B)=\frac{A\cdot B}"
+                r"{\|A\|\|B\|}"
+            )
+
+    # ==========================================
+    # STAGE 05 — CLUSTERING RESULTS
+    # ==========================================
+
+    elif current == 4:
+
+        research_heading(
+            "Clustering & Pattern Evaluation",
+            "Cluster selection, discovered themes and quality."
+        )
+
+        k = k_results.copy()
+
+        k["Representation"] = (
+            k.representation.map(rep_names)
+        )
+
+        a, b = st.columns(2)
+
+        with a:
+
+            fig = px.line(
+                k,
+                x="k",
+                y="silhouette",
+                color="Representation",
+                markers=True,
+                title="Silhouette Analysis",
+                color_discrete_map=REP_COLORS,
+                labels={
+                    "k": "Number of clusters",
+                    "silhouette": "Silhouette score"
+                }
+            )
+
+            fig.add_vline(
+                x=cluster_k,
+                line_dash="dash",
+                line_color="#CBD5E1",
+                annotation_text=f"K = {cluster_k}"
+            )
+
+            research_chart(
+                fig,
+                "cluster_k_selection",
+                350
+            )
+
+        with b:
+
+            fig = px.line(
+                k,
+                x="k",
+                y="inertia",
+                color="Representation",
+                markers=True,
+                title="Elbow Curve",
+                color_discrete_map=REP_COLORS,
+                labels={
+                    "k": "Number of clusters",
+                    "inertia": "Within-cluster SSE"
+                }
+            )
+
+            fig.add_vline(
+                x=cluster_k,
+                line_dash="dash",
+                line_color="#CBD5E1"
+            )
+
+            research_chart(
+                fig,
+                "cluster_elbow",
+                350
+            )
+
+        research_insight(
+            f"K = {cluster_k} achieved the highest mean "
+            "silhouette among eligible tested values. "
+            "It is the selected configuration, not proof "
+            "of a globally optimal number of clusters."
+        )
+
+        d = read_csv(
+            "cluster_details.csv"
+        )
+
+        d = d[
+            d.representation == "lemmatized"
+        ].copy()
+
+        d["Pattern"] = [
+            cluster_name(c, "lemmatized")
+            for c in d.cluster
+        ]
+
+        d["Cluster"] = (
+            d.cluster.astype(str)
+        )
+
+        d = d.sort_values(
+            "size",
+            ascending=False
+        )
+
+        fig = px.bar(
+            d,
+            x="Cluster",
+            y="size",
+            hover_data=[
+                "Pattern",
+                "cohesion",
+                "coverage"
+            ],
+            title="Discovered Cluster Distribution",
+            labels={"size": "Number of spam emails"},
+            color_discrete_sequence=["#60A5FA"]
+        )
+
+        fig.update_xaxes(
+            type="category",
+            categoryorder="array",
+            categoryarray=d.Cluster.tolist()
+        )
+
+        research_chart(
+            fig,
+            "cluster_distribution",
+            370
+        )
+
+        st.markdown("#### Pattern Evaluation")
+
+        sc = scores()
+
+        sample = (
+            sc.correct.sum() / sc.checked.sum()
+        )
+
+        weighted = np.average(
+            sc.correct / sc.checked,
+            weights=sc.cluster_size
+        )
+
+        research_metrics([
+            (
+                "Reviewed emails",
+                f"{int(sc.checked.sum()):,}"
+            ),
+            (
+                "Matching themes",
+                f"{int(sc.correct.sum()):,}"
+            ),
+            (
+                "Sample agreement",
+                f"{sample:.2%}"
+            ),
+            (
+                "Size-weighted agreement",
+                f"{weighted:.2%}"
+            )
+        ])
+
+
+
+        with st.expander(
+            "Cluster visualization & quality metrics"
+        ):
+
+            points = read_csv(
+                "cluster_map.csv"
+            )
+
+            points = points[
+                points.representation == "lemmatized"
+            ].copy()
+
+            points["Cluster"] = (
+                points.cluster.astype(str)
+            )
+
+            fig = px.scatter(
+                points,
+                x="SVD 1",
+                y="SVD 2",
+                color="Cluster",
+                opacity=0.65,
+                render_mode="webgl",
+                title="Actual Cluster Projection",
+                color_discrete_sequence=(
+                    px.colors.qualitative.Alphabet
                 )
+            )
 
-                st.markdown(
-                    '**Why?** Nearest-neighbor voting uses '
-                    'lexical similarity; training-only fitting '
-                    'avoids TF-IDF leakage.'
+            fig.update_traces(
+                marker=dict(size=5)
+            )
+
+            fig.update_layout(
+                showlegend=False
+            )
+
+            research_chart(
+                fig,
+                "cluster_projection",
+                450
+            )
+
+            variance = sum(
+                m["representations"][
+                    "lemmatized"
+                ]["svd_variance"]
+            )
+
+            st.caption(
+                f"2D Truncated SVD projection: "
+                f"{variance:.2%} explained variance. "
+                "This is only a projection of the "
+                "high-dimensional clusters."
+            )
+
+            quality = [
+                (
+                    "silhouette",
+                    "Silhouette Score",
+                    "Higher is better"
+                ),
+                (
+                    "davies_bouldin",
+                    "Davies-Bouldin Index",
+                    "Lower is better"
+                ),
+                (
+                    "calinski_harabasz",
+                    "Calinski-Harabasz Index",
+                    "Higher is better"
+                ),
+                (
+                    "balance",
+                    "Cluster Balance",
+                    "Normalized entropy"
+                ),
+                (
+                    "ratio (cohesion / separation)",
+                    "Cohesion Ratio",
+                    "Higher is better"
+                ),
+                (
+                    "size-weighted precision %",
+                    "Top-word Coverage",
+                    "Coverage (%)"
                 )
+            ]
 
-            with right:
+            for i in range(0, len(quality), 2):
 
-                st.markdown(
-                    '**Interactive majority vote**'
+                cols = st.columns(2)
+
+                for col, item in zip(
+                    cols,
+                    quality[i:i+2]
+                ):
+
+                    metric, title, ylabel = item
+
+                    with col:
+
+                        fig = representation_bar(
+                            ev,
+                            metric,
+                            title,
+                            ylabel,
+                            decimals=4 if metric ==
+                                "silhouette" else 2
+                        )
+
+                        research_chart(
+                            fig,
+                            f"cluster_metric_{i}_{metric}"
+                        )
+
+            st.caption(
+                "Low silhouette indicates weak separation. "
+                "Top-word coverage is not classification "
+                "precision."
+            )
+
+            st.markdown(
+                "#### Cross-representation Agreement"
+            )
+
+            st.dataframe(
+                read_csv("cluster_agreement.csv"),
+                hide_index=True,
+                use_container_width=True
+            )
+
+            st.caption(
+                "ARI and NMI measure agreement between "
+                "cluster assignments, not subtype accuracy."
+            )
+
+        with st.expander(
+            "Discovered patterns & thematic review"
+        ):
+
+            st.caption(
+                "AI-assisted thematic evaluation, "
+                "not independent human-validated accuracy."
+            )
+
+
+            st.dataframe(
+                d[
+                    [
+                        "cluster",
+                        "Pattern",
+                        "size",
+                        "cohesion",
+                        "coverage",
+                        "top_terms"
+                    ]
+                ],
+                hide_index=True,
+                use_container_width=True
+            )
+
+            theme = sc.copy()
+
+            theme["Cluster"] = (
+                theme.cluster.astype(str)
+            )
+
+            fig = px.bar(
+                theme,
+                x="Cluster",
+                y="agreement_%",
+                color="cluster_size",
+                color_continuous_scale="Blues",
+                hover_data=["cluster_name"],
+                title="Theme Agreement by Cluster",
+                labels={
+                    "agreement_%": "Agreement (%)"
+                }
+            )
+
+            fig.update_yaxes(
+                range=[0, 100]
+            )
+
+            research_chart(
+                fig,
+                "cluster_theme_review",
+                370
+            )
+
+            st.caption(
+                "The heterogeneous residual cluster "
+                "reduces the size-weighted agreement."
+            )
+
+    # ==========================================
+    # STAGE 06 — CLASSIFICATION RESULTS
+    # ==========================================
+
+    elif current == 5:
+
+        research_heading(
+            "Classification Performance",
+            "Held-out test results and model selection."
+        )
+
+        classification_cards = "".join(
+            f'''
+            <div style="
+                background:#14243D;
+                border:1px solid #293F5C;
+                border-radius:16px;
+                padding:28px;
+                min-height:145px;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+            ">
+                <div style="
+                    font-size:38px;
+                    font-weight:750;
+                    color:#F1F5F9;
+                    letter-spacing:-1px;
+                    margin-bottom:12px;
+                ">
+                    {value}
+                </div>
+
+                <div style="
+                    color:#A3B6D0;
+                    font-size:15px;
+                ">
+                    {label}
+                </div>
+            </div>
+            '''
+            for label, value in [
+                ("Accuracy", f"{best.knn_accuracy:.2%}"),
+                ("Precision", f"{best.knn_precision:.2%}"),
+                ("Recall", f"{best.knn_recall:.2%}"),
+                ("F1-score", f"{best.knn_f1:.2%}")
+            ]
+        )
+
+        html(f'''
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+            gap:24px;
+            margin-top:12px;
+            padding-bottom:32px;
+        ">
+            {classification_cards}
+        </div>
+        ''')
+
+
+        p = ev.melt(
+            id_vars="representation",
+            value_vars=[
+                "knn_accuracy",
+                "knn_precision",
+                "knn_recall",
+                "knn_f1"
+            ],
+            var_name="Metric",
+            value_name="Score"
+        )
+
+        p["Score"] *= 100
+
+        p["Representation"] = (
+            p.representation.map(rep_names)
+        )
+
+        p["Metric"] = p.Metric.map({
+            "knn_accuracy": "Accuracy",
+            "knn_precision": "Precision",
+            "knn_recall": "Recall",
+            "knn_f1": "F1-score"
+        })
+
+        fig = px.bar(
+            p,
+            x="Metric",
+            y="Score",
+            color="Representation",
+            barmode="group",
+            text_auto=".2f",
+            title="Classification Results by Representation",
+            color_discrete_map=REP_COLORS
+        )
+
+        fig.update_yaxes(
+            range=[0, 108],
+            ticksuffix="%"
+        )
+
+        research_chart(
+            fig,
+            "clf_comparison",
+            380
+        )
+
+        st.markdown(
+            "#### Confusion Matrix — Best Model"
+        )
+
+        cm = np.asarray(
+            m["confusion_matrices"][best_rep]
+        )
+
+        tn, fp, fn, tp = cm.ravel()
+
+        a, b = st.columns([1.2, 1])
+
+        with a:
+
+            fig = px.imshow(
+                cm,
+                x=["Ham", "Spam"],
+                y=["Ham", "Spam"],
+                text_auto=True,
+                color_continuous_scale=[
+                    "#14243D",
+                    "#2563EB",
+                    "#60A5FA"
+                ],
+                labels={
+                    "x": "Predicted class",
+                    "y": "Actual class",
+                    "color": "Emails"
+                },
+                title=(
+                    f"{rep_names[best_rep]} "
+                    "Confusion Matrix"
+                ),
+                aspect="auto"
+            )
+
+            research_chart(
+                fig,
+                "clf_confusion",
+                350
+            )
+
+        with b:
+
+            research_metrics([
+                ("True negatives", f"{tn:,}"),
+                ("True positives", f"{tp:,}")
+            ])
+
+            st.write("")
+
+            research_metrics([
+                ("False positives", f"{fp:,}"),
+                ("False negatives", f"{fn:,}")
+            ])
+
+            st.write("")
+
+            research_metrics([
+                (
+                    "Correct predictions",
+                    f"{tn+tp:,}"
+                ),
+                (
+                    "Wrong predictions",
+                    f"{fp+fn:,}"
                 )
+            ])
 
-                votes = st.slider(
-                    'Spam neighbors',
-                    0,
-                    knn_k,
-                    min(3, knn_k),
-                    key='ov_votes'
-                )
+        research_insight(
+            f"{rep_names[best_rep]} achieved "
+            f"{best.knn_accuracy:.2%} test accuracy "
+            f"with {fp+fn:,} incorrect predictions. "
+            "The differences between representations "
+            "are small."
+        )
 
-                st.progress(votes / knn_k)
+        with st.expander(
+            "KNN hyperparameter tuning & data split"
+        ):
 
-                st.metric(
-                    'Illustrative prediction',
-                    'Spam' if votes > knn_k / 2 else 'Ham',
-                    f'{votes}/{knn_k} spam votes'
-                )
+            tune = tuning.melt(
+                id_vars="k",
+                value_vars=["accuracy", "f1"],
+                var_name="Metric",
+                value_name="Score"
+            )
 
-                st.caption(
-                    'Voting fraction is not a calibrated probability.'
-                )
+            tune["Score"] *= 100
 
-                table = ev[[
-                    'representation',
-                    'knn_accuracy',
-                    'knn_precision',
-                    'knn_recall',
-                    'knn_f1'
-                ]].copy()
+            tune["Metric"] = tune.Metric.map({
+                "accuracy": "Validation accuracy",
+                "f1": "Validation F1"
+            })
 
-                table.columns = [
-                    'Representation',
-                    'Accuracy',
-                    'Precision',
-                    'Recall',
-                    'F1'
+            fig = px.line(
+                tune,
+                x="k",
+                y="Score",
+                color="Metric",
+                markers=True,
+                title="KNN Hyperparameter Selection",
+                color_discrete_sequence=[
+                    "#60A5FA",
+                    "#2DD4BF"
+                ],
+                labels={
+                    "k": "Number of neighbors",
+                    "Score": "Validation score (%)"
+                }
+            )
+
+            fig.add_vline(
+                x=knn_k,
+                line_dash="dash",
+                line_color="#CBD5E1",
+                annotation_text=f"K = {knn_k}"
+            )
+
+            research_chart(
+                fig,
+                "clf_tuning",
+                350
+            )
+
+            st.caption(
+                "K was selected using lemmatized "
+                "validation F1, then reused across "
+                "the three representations."
+            )
+
+            st.dataframe(
+                tuning,
+                hide_index=True,
+                use_container_width=True
+            )
+
+            split = pd.DataFrame({
+                "Split": [
+                    "Training",
+                    "Validation",
+                    "Testing"
+                ],
+                "Emails": [
+                    21545,
+                    5387,
+                    6733
                 ]
+            })
 
-                for c in table.columns[1:]:
+            fig = px.bar(
+                split,
+                x="Split",
+                y="Emails",
+                color="Split",
+                text_auto=True,
+                title="Data Split During Model Selection",
+                color_discrete_sequence=[
+                    "#60A5FA",
+                    "#A78BFA",
+                    "#2DD4BF"
+                ]
+            )
 
-                    table[c] = table[c].map(
-                        lambda x: f'{x:.2%}'
+            fig.update_layout(
+                showlegend=False
+            )
+
+            research_chart(
+                fig,
+                "clf_split"
+            )
+
+            st.caption(
+                f"After tuning, the final models were "
+                f"refitted on {m['train']:,} development "
+                f"emails and evaluated on {m['test']:,} "
+                "held-out emails."
+            )
+
+        with st.expander(
+            "All classification results"
+        ):
+
+            results = ev[
+                [
+                    "representation",
+                    "knn_accuracy",
+                    "knn_precision",
+                    "knn_recall",
+                    "knn_f1"
+                ]
+            ].copy()
+
+            results.columns = [
+                "Representation",
+                "Accuracy",
+                "Precision",
+                "Recall",
+                "F1-score"
+            ]
+
+            results["Representation"] = (
+                results.Representation.map(rep_names)
+            )
+
+            for c in results.columns[1:]:
+
+                results[c] = results[c].map(
+                    lambda x: f"{x:.2%}"
+                )
+
+            st.dataframe(
+                results,
+                hide_index=True,
+                use_container_width=True
+            )
+
+            cols = st.columns(3)
+
+            for col, rep in zip(
+                cols,
+                ["clean", "stemmed", "lemmatized"]
+            ):
+
+                with col:
+
+                    matrix = np.asarray(
+                        m["confusion_matrices"][rep]
                     )
 
-                st.dataframe(
-                    table,
-                    hide_index=True,
-                    use_container_width=True
-                )
+                    fig = px.imshow(
+                        matrix,
+                        x=["Ham", "Spam"],
+                        y=["Ham", "Spam"],
+                        text_auto=True,
+                        color_continuous_scale="Blues",
+                        title=rep_names[rep],
+                        aspect="auto"
+                    )
 
-                st.latex(
-                    r'Accuracy=\frac{TP+TN}{TP+TN+FP+FN}'
-                )
+                    fig.update_layout(
+                        coloraxis_showscale=False
+                    )
 
-                st.caption(
-                    'Precision: correct spam predictions / predicted spam. '
-                    'Recall: detected spam / actual spam. '
-                    'F1: harmonic mean of precision and recall.'
-                )
+                    research_chart(
+                        fig,
+                        f"clf_cm_{rep}",
+                        260
+                    )
 
-            output(
-                f'<b>{best.knn_accuracy:.2%} test accuracy</b>'
-                f' | {rep_names[best_rep]} TF-IDF + KNN'
-                f' | {correct:,}/{m["test"]:,} correct predictions.'
+        with st.expander(
+            "Scientific limitations & future work"
+        ):
+
+            st.markdown(
+                "- Identical email text may occur in "
+                "both training and test partitions.\n"
+                "- Historical email data may differ "
+                "from modern spam campaigns.\n"
+                "- TF-IDF captures lexical patterns, "
+                "not deep semantic meaning.\n"
+                "- KNN prediction cost increases "
+                "with the training dataset size.\n"
+                "- Clustering has weak separation "
+                "and no verified subtype ground truth."
             )
 
-            st.caption(
-                'Notebook 6: Evaluation. Random holdout; '
-                'duplicate-text overlap remains. '
-                'Not a real-world performance guarantee.'
+            st.markdown("**Future improvements**")
+
+            st.write(
+                "Duplicate-aware splitting, newer datasets, "
+                "independent human validation, semantic "
+                "embeddings and additional classifiers."
             )
 
-        # ======================================
-        # PIPELINE NAVIGATION
-        # ======================================
 
-        prev, mid, nxt = st.columns([1, 1, 1])
+    # ==========================================
+    # PRESENTATION NAVIGATION
+    # ==========================================
 
-        prev.button(
-            'Previous',
-            key='ov_prev',
-            disabled=current == 0,
-            on_click=select_stage,
-            args=(max(0, current-1),),
-            use_container_width=True
-        )
+    prev, mid, nxt = st.columns([1, 1, 1])
 
-        mid.markdown(
-            f'<div style="text-align:center;'
-            f'padding:8px;color:#64748b">'
-            f'{current+1} of 6</div>',
-            unsafe_allow_html=True
-        )
+    prev.button(
+        "← Previous",
+        key="sl_deck_previous",
+        disabled=current == 0,
+        on_click=select_deck_stage,
+        args=(max(0, current-1),),
+        use_container_width=True
+    )
 
-        nxt.button(
-            'Next',
-            key='ov_next',
-            disabled=current == 5,
-            on_click=select_stage,
-            args=(min(5, current+1),),
-            use_container_width=True
-        )
+    mid.markdown(
+        f'<div style="text-align:center;'
+        f'padding:9px;color:#94A3B8;'
+        f'font-size:13px">'
+        f'{current+1} / 6</div>',
+        unsafe_allow_html=True
+    )
+
+    nxt.button(
+        "Next →",
+        key="sl_deck_next",
+        disabled=current == 5,
+        on_click=select_deck_stage,
+        args=(min(5, current+1),),
+        use_container_width=True
+    )
 
 
 def detection():
